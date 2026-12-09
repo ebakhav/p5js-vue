@@ -1,6 +1,12 @@
 import { createRouter, createWebHashHistory } from "vue-router";
 import Dashboard from "../components/Dashboard.vue";
+import ExampleOne from "../components/ExampleOne.vue";
+import ExampleTwo from "../components/ExampleTwo.vue";
 
+export const links =[
+  {name: "Example 1", to: "example-1", component: ExampleOne }, 
+  {name: "Example 2", to: "example-2", component: ExampleTwo }, 
+]
 export const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
   routes:[
@@ -8,6 +14,13 @@ export const router = createRouter({
       path: "/",
       name: "Home",
       component: Dashboard,
-    },
-  ],
+      children: [ 
+          ...links.map( route => ({
+            path:`${ route.to}`,
+            name: route.name,
+            component: route.component
+        }))
+      ]
+    }
+  ]
 });
