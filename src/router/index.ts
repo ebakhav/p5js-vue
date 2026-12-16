@@ -7,6 +7,7 @@ import ExampleThree from "../components/ExampleThree.vue";
 import ExampleFour from "../components/ExampleFour.vue";
 import ExampleFive from "../components/ExampleFive.vue";
 import ExampleSix from "../components/ExampleSix.vue";
+import ExampleSeven from "../components/ExampleSeven.vue";
 
 export const links =[
     {name: "Plantilla base", to: "plantilla", component: PlantillaBase }, 
@@ -16,6 +17,7 @@ export const links =[
   {name: "Example 4", to: "example-4", component: ExampleFour},
   {name: "Example 5", to: "example-5", component: ExampleFive},
   {name: "Example 6", to: "example-6", component: ExampleSix},
+  {name: "Example 7", to: "example-7", component: ExampleSeven},
 ]
 export const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
